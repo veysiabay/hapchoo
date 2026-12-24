@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hapchoo</title>
+<meta name="description" content="Sneezy camels, one flying carpet. Up to 4 players steer it together with their sneezes. Free, right in the browser.">
+<meta name="theme-color" content="#7fcfea">
+<meta property="og:title" content="Hapchoo">
+<meta property="og:description" content="Nezleli develer, tek uçan halı. Hapşırarak uçun! · Sneeze to fly, 1-4 players">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://veysiabay.github.io/hapchoo/">
+<meta property="og:image" content="https://veysiabay.github.io/hapchoo/assets/share.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preload" as="image" href="assets/cover.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage"></div>
+<div id="cover"></div>
+<div id="fx"></div>
+<main>
+  <section id="menu" class="view">
+    <button class="ico snd" data-a="sound" aria-label="♪"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="m" d="m16 9 6 6m0-6-6 6"/></svg></button>
+    <h1>Hapchoo</h1><p class="tag" data-t="tag"></p><span class="grow"></span>
+    <input id="name" maxlength="12" autocomplete="off" spellcheck="false">
+    <button class="btn big" data-a="room" data-t="room"></button>
+    <div class="row"><button class="btn b2" data-a="join" data-t="join"></button><button class="btn b2" data-a="solo" data-t="solo"></button><button class="btn b2" data-a="local" data-t="local"></button></div>
+    <div id="counts" class="row" hidden><span data-t="how"></span><button class="btn b2" data-a="count:2">2</button><button class="btn b2" data-a="count:3">3</button><button class="btn b2" data-a="count:4">4</button></div>
+    <footer><a id="get" href="https://github.com/veysiabay/hapchoo/releases/latest/download/Hapchoo.apk" data-t="get" hidden></a><a href="privacy.html" data-t="priv"></a></footer>
+  </section>
+  <section id="join" class="view mid" hidden><div class="card"><h2 data-t="code"></h2><input id="code" maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr"><button class="btn" data-a="enter" data-t="go"></button><button class="lnk" data-a="back" data-t="back"></button></div></section>
+  <section id="lobby" class="view mid" hidden><div class="card"><h2 data-t="code"></h2><div id="rcode" dir="ltr"></div><div class="row inv"><button class="btn b3" data-a="share" data-t="share"></button><button class="btn b2" data-a="copy" data-t="copy"></button></div><ul id="seats"></ul><button id="lpick" class="btn b2" data-a="pick"></button><p id="lwait"></p><button id="lgo" class="btn" data-a="go" data-t="start"></button><button class="lnk" data-a="back" data-t="leave"></button></div></section>
+  <section id="map" class="view mid" hidden><div class="card"><h2 data-t="pick"></h2><div id="levels"></div><button class="lnk" data-a="back" data-t="back"></button></div></section>
+  <section id="hud" class="view" hidden>
+    <div id="top" dir="ltr"><div id="hp"></div><div id="bar"><i></i></div><span class="chip">⏱ <b id="time"></b></span><span class="chip">🥯 <b id="simit"></b></span><button class="ico" data-a="pause" aria-label="II"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+    <p id="hint" hidden></p><p id="lag" hidden data-t="waithost"></p><span class="grow"></span><button id="bless" class="btn b3" data-a="bless" data-t="bless" hidden></button>
+  </section>
+  <section id="end" class="view mid" hidden><div class="card"><h2 data-t="done"></h2><ul id="goals"></ul><p id="endw" data-t="hoststart" hidden></p><div id="endb"><button id="nextb" class="btn" data-a="next" data-t="next"></button><div class="row"><button class="btn b2" data-a="again" data-t="again"></button><button class="btn b2" data-a="pick" data-t="menu"></button></div></div><button class="lnk" data-a="leave" data-t="leave"></button></div></section>
+  <div id="pause" class="mid" hidden><div class="card"><h2 data-t="pause"></h2><button class="btn" data-a="resume" data-t="resume"></button><button class="btn b2 snd" data-a="sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="m" d="m16 9 6 6m0-6-6 6"/></svg></button><button class="lnk" data-a="leave" data-t="leave"></button></div></div>
+</main>
+<div id="toast" role="status" hidden></div>
+<script src="game.js"></script>
+</body>
+</html>
